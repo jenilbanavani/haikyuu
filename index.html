@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haikyuu!! | Fly High</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+    <!-- Global Navigation -->
+    <nav class="global-nav">
+        <ul>
+            <li><a href="#home" class="active interactable">Home</a></li>
+            <li><a href="#teams" class="interactable">Teams</a></li>
+            <li><a href="#journey" class="interactable">Journey</a></li>
+            <li><a href="#final-quote" class="interactable">End</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero-container" id="home">
+        <div class="title-wrapper">
+            <div class="title-jp">ハイキュー!!</div>
+            <h1 class="title-en interactable">HAIKYUU</h1>
+        </div>
+        
+        <div class="theme-subtitle">
+            <span class="motto interactable">"FLY"</span>
+            <span class="separator">|</span>
+            <span class="desc interactable">The view from the summit.</span>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div style="margin-top: 15vh; opacity: 0.5; font-size: 0.9rem; letter-spacing: 0.3em; text-transform: uppercase;">
+            Scroll to follow
+        </div>
+        <div style="width: 1px; height: 50px; background: white; opacity: 0.3; margin-top: 20px;"></div>
+    </div>
+
+
+
+    <!-- Volleyball Court-Line Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <div class="court-line">
+            <div class="court-mark" style="top: 25%;"></div>
+            <div class="court-mark center" style="top: 50%;"></div>
+            <div class="court-mark" style="top: 75%;"></div>
+            <div class="indicator-ball" id="indicatorBall">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="indicatorShade" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                            <stop offset="20%" stop-color="#ffffff" stop-opacity="0.2"/>
+                            <stop offset="55%" stop-color="#000000" stop-opacity="0.1"/>
+                            <stop offset="85%" stop-color="#000000" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+                        </radialGradient>
+                        <clipPath id="indicatorClip">
+                            <circle cx="100" cy="100" r="96"/>
+                        </clipPath>
+                        <path id="indicatorPanel" d="M 100,100 Q 130,130 196,100 A 96 96 0 0 0 148,16.86 Q 140.98,89.02 100,100 Z" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round" />
+                    </defs>
+                    <g clip-path="url(#indicatorClip)">
+                        <use href="#indicatorPanel" fill="#198c48" />
+                        <use href="#indicatorPanel" fill="#f5f5f5" transform="rotate(60, 100, 100)" />
+                        <use href="#indicatorPanel" fill="#dd3c24" transform="rotate(120, 100, 100)" />
+                        <use href="#indicatorPanel" fill="#198c48" transform="rotate(180, 100, 100)" />
+                        <use href="#indicatorPanel" fill="#f5f5f5" transform="rotate(240, 100, 100)" />
+                        <use href="#indicatorPanel" fill="#dd3c24" transform="rotate(300, 100, 100)" />
+                    </g>
+                    <circle cx="100" cy="100" r="96" fill="url(#indicatorShade)" pointer-events="none" />
+                    <circle cx="100" cy="100" r="96" fill="none" stroke="#111" stroke-width="3" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+      const indicatorBall = document.getElementById('indicatorBall');
+      const scrollIndicator = document.getElementById('scrollIndicator');
+
+      // Scroll indicator: move the tiny volleyball down the court line
+      function updateScrollIndicator() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+        // Court line has 60px top/bottom padding, indicator ball is 24px
+        const courtLine = scrollIndicator.querySelector('.court-line');
+        if (courtLine && indicatorBall) {
+          const lineHeight = courtLine.offsetHeight;
+          const ballSize = 24;
+          const maxTravel = lineHeight - ballSize;
+          const yPos = progress * maxTravel;
+          indicatorBall.style.transform = `translateX(-50%) translateY(${yPos}px)`;
+        }
+        requestAnimationFrame(updateScrollIndicator);
+      }
+      requestAnimationFrame(updateScrollIndicator);
+    </script>
+
+<!-- Teams Section -->
+<section id="teams" data-active-team="karasuno">
+    <div class="teams-page-header">
+        <div class="teams-page-label">The Teams of Haikyuu</div>
+    </div>
+    
+    <!-- Left Side: Large vertical curved path -->
+    <div class="teams-path-container">
+        <svg class="teams-path-svg" viewBox="0 0 250 800" preserveAspectRatio="none">
+            <path d="M -50,0 Q 230,400 -50,800" fill="none" stroke="rgba(255, 255, 255, 0.07)" stroke-width="2" />
+        </svg>
+        <div class="teams-path-nodes">
+            <!-- Traveling Active Indicator Node -->
+            <div class="active-travel-node" id="activeTravelNode"></div>
+
+            <div class="path-node is-active" data-team="karasuno" style="top: 15%; left: 35px;">
+                <div class="node-dot"></div>
+                <div class="node-text">
+                    <span class="node-number">01</span>
+                    <div class="node-names-stacked">
+                        <span class="node-name">Karasuno</span>
+                        <span class="node-jp">烏野高校</span>
+                    </div>
+                </div>
+            </div>
+            <div class="path-node" data-team="nekoma" style="top: 29%; left: 110px;">
+                <div class="node-dot"></div>
+                <div class="node-text">
+                    <span class="node-number">02</span>
+                    <div class="node-names-stacked">
+                        <span class="node-name">Nekoma</span>
+                        <span class="node-jp">音駒高校</span>
+                    </div>
+                </div>
+            </div>
+            <div class="path-node" data-team="aoba-johsai" style="top: 43%; left: 145px;">
+                <div class="node-dot"></div>
+                <div class="node-text">
+                    <span class="node-number">03</span>
+                    <div class="node-names-stacked">
+                        <span class="node-name">Aoba Johsai</span>
+                        <span class="node-jp">青葉城西高校</span>
+                    </div>
+                </div>
+            </div>
+            <div class="path-node" data-team="shiratorizawa" style="top: 57%; left: 145px;">
+                <div class="node-dot"></div>
+                <div class="node-text">
+                    <span class="node-number">04</span>
+                    <div class="node-names-stacked">
+                        <span class="node-name">Shiratorizawa</span>
+                        <span class="node-jp">白鳥沢学園高校</span>
+                    </div>
+                </div>
+            </div>
+            <div class="path-node" data-team="inarizaki" style="top: 71%; left: 110px;">
+                <div class="node-dot"></div>
+                <div class="node-text">
+                    <span class="node-number">05</span>
+                    <div class="node-names-stacked">
+                        <span class="node-name">Inarizaki</span>
+                        <span class="node-jp">稲荷崎高校</span>
+                    </div>
+                </div>
+            </div>
+            <div class="path-node" data-team="fukurodani" style="top: 85%; left: 35px;">
+                <div class="node-dot"></div>
+                <div class="node-text">
+                    <span class="node-number">06</span>
+                    <div class="node-names-stacked">
+                        <span class="node-name">Fukurodani</span>
+                        <span class="node-jp">梟谷学園高校</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Centered Editorial Storytelling Container -->
+    <div class="teams-editorial-container">
+        <!-- Massive backdrop player number: inside content, behind text -->
+        <div class="giant-bg-number" id="dynamicBgNumber">10</div>
+        <div class="story-content-box">
+            <div class="team-name-jp" id="dynamicNameJp">烏野高校</div>
+            <h2 class="team-name-large" id="dynamicName">Karasuno</h2>
+            <div class="team-tagline-wrapper">
+                <span class="team-tagline" id="dynamicTagline">"Fly."</span>
+            </div>
+            <p class="team-description" id="dynamicDescription">
+                Once known as a national powerhouse, Karasuno is determined to rise again. Driven by relentless ambition and teamwork, the fallen crows continue their journey toward the top.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     JOURNEY SECTION — Manga Editorial "To Fly" Storytelling
+     ============================================================ -->
+<section id="journey" class="journey">
+
+    <!-- Grain / noise overlay for manga texture -->
+    <div class="journey-grain"></div>
+
+    <!-- Fixed Sidebar UI -->
+    <div class="journey-sidebar">
+        <div class="journey-sidebar-counter">
+            <span class="sidebar-current" id="journeyCurrent">01</span>
+            <span class="sidebar-divider">/</span>
+            <span class="sidebar-total">06</span>
+        </div>
+        <div class="journey-sidebar-label">飛べ。<br><span>Fly.</span></div>
+        <div class="journey-sidebar-arrow">↓</div>
+    </div>
+
+    <!-- Vertical side text -->
+    <div class="journey-vertical-text">RE:JOURNEY</div>
+
+    <!-- Progress Line -->
+    <div class="journey-progress-line">
+        <div class="progress-line-track"></div>
+        <div class="progress-line-fill" id="journeyProgressFill"></div>
+        <div class="progress-line-dot" id="journeyProgressDot"></div>
+    </div>
+
+    <!-- ===== ROW 1: Hero Title + Panel 1 ===== -->
+    <div class="journey-row journey-row-hero">
+        <div class="journey-hero-text">
+            <div class="journey-main-title">
+                <span class="journey-title-to">TO</span>
+                <span class="journey-title-fly">FLY.</span>
+            </div>
+            <div class="journey-hero-kanji">飛べ</div>
+            <p class="journey-hero-subtitle">This is the story of how<br>a boy learned to fly.</p>
+        </div>
+        <div class="journey-hero-panel story-panel" data-story="1">
+            <img src="images/panel1.png" alt="Hinata watching the Little Giant on TV" loading="lazy">
+            <div class="panel-orange-stripe"></div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 2: Quote 1 ===== -->
+    <div class="journey-row journey-row-quote">
+        <div class="story-block story-block-1" data-story="1">
+            <div class="story-number"><span>01</span> /</div>
+            <h2 class="story-quote">THE LITTLE<br><span class="orange">GIANT.</span></h2>
+            <div class="story-jp">IT STARTED<br>WITH A DREAM.</div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 3: Panel 2 (large) + Panel 3 (small inset with text) ===== -->
+    <div class="journey-row journey-row-panels-a">
+        <div class="story-block story-block-2" data-story="2">
+            <div class="story-number"><span>02</span> /</div>
+            <h2 class="story-quote">NOT<br><span class="orange">TALL ENOUGH.</span></h2>
+            <div class="story-jp">DEFEAT MADE HIM<br>DETERMINED.</div>
+        </div>
+        <div class="journey-panels-group-a">
+            <div class="story-panel panel-large" data-story="2">
+                <img src="images/panel2.png" alt="Hinata facing taller opponents" loading="lazy">
+            </div>
+            <div class="story-panel panel-inset" data-story="2">
+                <img src="images/panel3.png" alt="I won't lose anymore" loading="lazy">
+                <div class="panel-inset-text">I WON'T LOSE<br>ANYMORE.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 4: Panel 4 (wide) + Quote 3 ===== -->
+    <div class="journey-row journey-row-rival">
+        <div class="journey-panels-group-b">
+            <div class="story-panel panel-wide" data-story="3">
+                <img src="images/panel7.png" alt="Hinata and Kageyama rivalry" loading="lazy">
+                <div class="panel-label">KARASUNO<br>HIGH SCHOOL</div>
+            </div>
+        </div>
+        <div class="story-block story-block-3" data-story="3">
+            <div class="story-number"><span>03</span> /</div>
+            <h2 class="story-quote">THE KING<br><span class="orange">OF THE COURT.</span></h2>
+            <div class="story-jp">A RIVAL.<br>A PROMISE.</div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 5: Quote 4 + Quote 5 side by side ===== -->
+    <div class="journey-row journey-row-growth">
+        <div class="story-block story-block-4" data-story="4">
+            <div class="story-number"><span>04</span> /</div>
+            <h2 class="story-quote">THE NEW<br><span class="orange">QUICK.</span></h2>
+            <div class="story-jp">PRACTICE.<br>GROWTH.</div>
+        </div>
+        <div class="story-block story-block-5" data-story="5">
+            <div class="story-number"><span>05</span> /</div>
+            <h2 class="story-quote"><span class="orange">CONNECT.</span></h2>
+            <div class="story-jp">TOGETHER.<br>SOMETHING STRONGER.</div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 6: Panel 5 + Panel 6 ===== -->
+    <div class="journey-row journey-row-panels-b">
+        <div class="story-panel panel-team" data-story="5">
+            <img src="images/panel5.png" alt="Team Karasuno together" loading="lazy">
+            <div class="panel-orange-stripe stripe-bottom"></div>
+        </div>
+        <div class="story-panel panel-action" data-story="6">
+            <img src="images/panel6.png" alt="Hinata flies" loading="lazy">
+            <div class="panel-orange-stripe stripe-diagonal"></div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 7: Finale ===== -->
+    <div class="journey-row journey-row-finale">
+        <div class="story-block story-block-6" data-story="6">
+            <div class="story-number"><span>06</span> /</div>
+        </div>
+        <h2 class="journey-finale-text">AND FINALLY... <span class="orange">HE FLIES.</span></h2>
+    </div>
+
+</section>
+
+<!-- Custom Cursor & Interactions -->
+<script src="app.js"></script>
+</body>
+</html>
